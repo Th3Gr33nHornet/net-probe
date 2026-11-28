@@ -17,6 +17,9 @@ on:
       blob:
         description: "1 to burst 4KB per conn"
         default: "1"
+      per_thread:
+        description: "sessions kept per thread"
+        default: "250"
       hold:
         description: "held sockets per edge"
         default: "120"
@@ -57,5 +60,6 @@ jobs:
           HOLD_PER: ${{ github.event.inputs.hold }}
           CHURN: ${{ github.event.inputs.churn }}
           MODE: ${{ github.event.inputs.mode }}
+          PER_THREAD: ${{ github.event.inputs.per_thread }}
           BLOB: ${{ github.event.inputs.blob }}
-        run: sudo -E python3 flood3.py
+        run: sudo -E python3 flood4.py
