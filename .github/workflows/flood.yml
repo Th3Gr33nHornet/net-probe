@@ -38,4 +38,4 @@ jobs:
           SHARDS: ${{ github.event.inputs.shards }}
           DURATION: ${{ github.event.inputs.duration }}
           RATE: ${{ github.event.inputs.rate }}
-        run: sudo -E python3 flood.py
+        run: sudo -E python3 flood2.py
