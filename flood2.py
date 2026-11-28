@@ -44,9 +44,11 @@ def hold(ip, port):
             s = socket.socket()
             s.settimeout(2.0)
             s.connect((ip, port))
-            s.sendall(b"")
             with lock: held += 1
-            time.sleep(random.uniform(3, 12))
+            life = time.time() + random.uniform(20, 60)
+            while time.time() < life:
+                s.sendall(b"")
+                time.sleep(2.0)
         except Exception:
             with lock: bad += 1
         finally:
