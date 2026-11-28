@@ -32,6 +32,10 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq python3-pip >/dev/null
           sudo pip3 install --break-system-packages -q scapy
+      - name: debug
+        run: |
+          head -1 edges.txt | od -c | head -3
+          python3 -c "l=open('edges.txt').readline(); print([ord(c) for c in l[:20]])"
       - name: fire
         env:
           SHARD: ${{ matrix.shard }}
