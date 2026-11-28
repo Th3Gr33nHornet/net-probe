@@ -30,10 +30,10 @@ for line in open(EDGES):
             pass
 
 ranked = sorted(((rtt(ip, p), ip, p) for ip, p in rows), key=lambda x: x[0])[:24]
-mine = [r for i, r in enumerate(ranked) if i % SHARDS == (SHARD % SHARDS)]
+mine = [(r[1], r[2], r[0]) for i, r in enumerate(ranked) if i % SHARDS == (SHARD % SHARDS)]
 if not mine:
     log(f"shard {SHARD} empty"); sys.exit(0)
-log("shard %d: %s" % (SHARD, [(r[1], r[2], round(r[0])) for r in mine]))
+log("shard %d: %s" % (SHARD, [(r[0], r[1], round(r[2])) for r in mine]))
 
 from scapy.all import IP, TCP, send
 
