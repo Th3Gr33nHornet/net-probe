@@ -35,7 +35,12 @@ if not mine:
     log(f"shard {SHARD} empty"); sys.exit(0)
 log("shard %d: %s" % (SHARD, [(r[0], r[1], round(r[2])) for r in mine]))
 
-from scapy.all import IP, TCP, send
+from scapy.all import IP, TCP, send, conf
+try:
+    conf.iface = conf.route.route("0.0.0.0")[0]
+    log("iface=%s" % conf.iface)
+except Exception as e:
+    log("iface auto failed: %r" % e)
 
 per_tgt = max(RATE // max(len(mine), 1), 300)
 
@@ -55,7 +60,7 @@ while time.time() < end:
                 seq=random.randint(0, 2 ** 32 - 1)) for _ in range(BATCH)]
     s0 = time.time()
     try:
-        send(pkts, verbose=0)
+        send(pkts, verbose=0, iface=conf.iface)
         sent += len(pkts)
     except Exception:
         pass
