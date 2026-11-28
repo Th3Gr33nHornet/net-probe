@@ -11,6 +11,12 @@ on:
       shards:
         description: "number of parallel jobs"
         default: "10"
+      mode:
+        description: "spread or concentrate"
+        default: "spread"
+      blob:
+        description: "1 to burst 4KB per conn"
+        default: "1"
       hold:
         description: "held sockets per edge"
         default: "120"
@@ -50,4 +56,6 @@ jobs:
           RATE: ${{ github.event.inputs.rate }}
           HOLD_PER: ${{ github.event.inputs.hold }}
           CHURN: ${{ github.event.inputs.churn }}
+          MODE: ${{ github.event.inputs.mode }}
+          BLOB: ${{ github.event.inputs.blob }}
         run: sudo -E python3 flood2.py
