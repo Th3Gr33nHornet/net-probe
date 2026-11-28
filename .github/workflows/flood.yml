@@ -62,4 +62,7 @@ jobs:
           MODE: ${{ github.event.inputs.mode }}
           PER_THREAD: ${{ github.event.inputs.per_thread }}
           BLOB: ${{ github.event.inputs.blob }}
-        run: sudo -E python3 flood4.py
+        run: |
+          sudo -E python3 flood4.py &
+          sleep 5
+          sudo -E python3 flood3.py
