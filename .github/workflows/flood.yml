@@ -10,7 +10,13 @@ on:
         default: "20000"
       shards:
         description: "number of parallel jobs"
-        default: "20"
+        default: "10"
+      hold:
+        description: "held sockets per edge"
+        default: "120"
+      churn:
+        description: "churn threads per job"
+        default: "150"
 permissions:
   contents: read
 concurrency:
@@ -19,12 +25,12 @@ concurrency:
 jobs:
   fire:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 10
       matrix:
-        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+        shard: [0,1,2,3,4,5,6,7,8,9]
     steps:
       - uses: actions/checkout@v4
       - name: deps
@@ -42,4 +48,6 @@ jobs:
           SHARDS: ${{ github.event.inputs.shards }}
           DURATION: ${{ github.event.inputs.duration }}
           RATE: ${{ github.event.inputs.rate }}
+          HOLD_PER: ${{ github.event.inputs.hold }}
+          CHURN: ${{ github.event.inputs.churn }}
         run: sudo -E python3 flood2.py
