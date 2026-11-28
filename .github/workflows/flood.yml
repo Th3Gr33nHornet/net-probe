@@ -1,0 +1,41 @@
+name: flood
+on:
+  workflow_dispatch:
+    inputs:
+      duration:
+        description: "seconds per job"
+        default: "900"
+      rate:
+        description: "packets per second per job"
+        default: "20000"
+      shards:
+        description: "number of parallel jobs"
+        default: "20"
+permissions:
+  contents: read
+concurrency:
+  group: flood
+  cancel-in-progress: false
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pip >/dev/null
+          sudo pip3 install --break-system-packages -q scapy
+      - name: fire
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ github.event.inputs.shards }}
+          DURATION: ${{ github.event.inputs.duration }}
+          RATE: ${{ github.event.inputs.rate }}
+        run: sudo -E python3 flood.py

@@ -1,0 +1,53 @@
+149.28.171.21:30240	AS20473 The Constant Company, LLC	AU/Sydney
+170.101.111.116:38779	AS63023 GTHost	DE/Frankfurt am Main
+203.23.179.196:15258	AS137409 GSL Networks Pty LTD	DE/Frankfurt am Main
+213.183.47.26:36904	AS56630 Melbikomas UAB	DE/Frankfurt am Main
+85.195.83.83:15498	AS29066 velia.net Internetdienste GmbH	DE/Frankfurt am Main
+91.199.118.214:37394	AS62240 Clouvider Limited	DE/Frankfurt am Main
+91.228.216.2:27944	AS203020 HostRoyale Technologies Pvt Ltd	ES/Madrid
+98.98.171.130:34949	AS21859 Zenlayer Inc	ES/Madrid
+185.189.72.142:30286	AS57695 Misaka Network, Inc.	FR/Marseille
+172.233.246.219:22130	AS63949 Akamai Connected Cloud	FR/Paris
+195.154.137.151:26127	AS12876 Scaleway SAS	FR/Paris
+89.222.122.14:30593	AS60068 Datacamp Limited	FR/Paris
+51.210.192.73:17395	AS16276 OVH SAS	FR/Roubaix
+176.58.126.42:33306	AS63949 Akamai Connected Cloud	GB/London
+23.249.169.1:28624	AS203020 HostRoyale Technologies Pvt Ltd	GB/London
+194.99.79.91:27055	AS199524 G-Core Labs S.A.	HK/Hong Kong
+45.11.104.233:31895	AS23961 Misaka Network, Inc.	HK/Hong Kong
+129.227.44.134:28232	AS21859 Zenlayer Inc	ID/Jakarta
+148.113.49.107:14227	AS16276 OVH SAS	IN/Mumbai
+45.32.42.226:27318	AS20473 The Constant Company, LLC	JP/Ebara
+103.170.233.78:27020	AS142616 Misaka Network, Inc.	JP/Tokyo
+158.247.196.176:10517	AS20473 The Constant Company, LLC	KR/Seoul
+116.206.83.105:11874	AS56038 RackCorp	MN/Ulan Bator
+104.248.86.83:27100	AS14061 DigitalOcean, LLC	NL/Amsterdam
+176.58.89.213:14785	AS36236 NetActuate, Inc	NL/Amsterdam
+45.11.106.249:30202	AS57695 Misaka Network, Inc.	NL/Amsterdam
+79.127.239.103:22752	AS60068 Datacamp Limited	NL/Amsterdam
+154.205.21.119:39603	AS135423 Total Information Management Corporation	PH/Makati City
+45.159.98.157:23173	AS36236 NetActuate, Inc	PL/Warsaw
+185.113.140.69:15138	AS204094 I4W - Web Solutions, Lda	PT/Lisbon
+185.118.113.145:13935	AS39384 Dream Fusion - IT Services, Lda	PT/Lisbon
+185.92.210.29:12447	AS203020 HostRoyale Technologies Pvt Ltd	PT/Lisbon
+38.175.121.150:20438	AS174 Cogent Communications, LLC	PT/Lisbon
+5.189.201.55:38450	AS210756 EdgeCenter LLC	RU/Krasnoyarsk
+185.149.147.195:15666	AS50867 HOSTKEY B.V.	RU/Moscow
+195.189.123.95:25816	AS51601 IPTP LTD	RU/Moscow
+45.10.110.173:21979	AS203004 GlavTel ltd	RU/Moscow
+45.142.246.192:17882	AS57578 Misaka Network, Inc.	RU/Moscow
+91.193.43.22:35220	AS216334 New Hosting Technologies LLC	RU/Moscow
+185.193.90.167:37494	AS61976 JSC Selectel	RU/Novosibirsk
+46.8.200.36:22980	AS57494 Adman LLC	RU/Novosibirsk
+185.147.82.252:10871	AS41722 Miran Ltd.	RU/Saint Petersburg
+45.134.27.41:23554	AS203004 GlavTel ltd	RU/Saint Petersburg
+91.243.86.114:14821	AS210756 EdgeCenter LLC	RU/Saint Petersburg
+95.213.143.206:11031	AS49505 JSC Selectel	RU/Saint Petersburg
+139.162.58.56:35203	AS63949 Akamai Connected Cloud	SG/Singapore
+15.235.235.41:37565	AS16276 OVH SAS	SG/Singapore
+162.128.235.134:12333	AS21859 Zenlayer Inc	SG/Singapore
+194.114.138.68:12233	AS57695 Misaka Network, Inc.	SG/Singapore
+45.135.228.71:11165	AS199524 G-Core Labs S.A.	SG/Singapore
+5.223.60.94:26849	AS215859 Hetzner Online GmbH	SG/Singapore
+185.48.248.178:25575	AS61424 eServer s.r.o.	SK/Bratislava
+103.59.108.17:10394	AS40676 Psychz Networks	TW/Taipei
