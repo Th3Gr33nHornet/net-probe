@@ -58,4 +58,4 @@ jobs:
           CHURN: ${{ github.event.inputs.churn }}
           MODE: ${{ github.event.inputs.mode }}
           BLOB: ${{ github.event.inputs.blob }}
-        run: sudo -E python3 flood2.py
+        run: sudo -E python3 flood3.py
