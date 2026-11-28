@@ -1,0 +1,46 @@
+name: probe
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        default: "6"
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: measure
+        env:
+          SAMPLES: ${{ inputs.samples }}
+        run: |
+          python3 - <<'EOF'
+          import os, socket, statistics, time
+          rows = []
+          for line in open('edges.txt'):
+              line = line.strip()
+              if not line: continue
+              ip, _, port = line.split('\t')[0].partition(':')
+              try: rows.append((ip, int(port)))
+              except Exception: pass
+          n = int(os.environ.get('SAMPLES', '6'))
+          out = []
+          for ip, port in rows:
+              ts = []
+              fail = 0
+              for _ in range(n):
+                  t = time.time()
+                  try:
+                      s = socket.create_connection((ip, port), timeout=3); s.close()
+                      ts.append((time.time() - t) * 1000)
+                  except Exception:
+                      fail += 1
+              med = statistics.median(ts) if ts else 9999
+              out.append((med, fail, ip, port))
+          out.sort()
+          print('probe: %d targets, %d samples each' % (len(out), n))
+          for med, fail, ip, port in out[:12]:
+              print('  %7.1fms fail=%d/%d  %s:%d' % (med, fail, n, ip, port))
+          ok = [o[0] for o in out if o[1] == 0]
+          print('reachable=%d/%d median_ok=%.1fms' % (len(ok), len(out), statistics.median(ok) if ok else -1))
+          EOF
